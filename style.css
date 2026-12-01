@@ -1,0 +1,198 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ff7392;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 36px;
+}
+
+.cake {
+    position: relative;
+    width: 220px;
+    margin: 100px auto 30px;
+}
+
+.layer {
+    height: 65px;
+    background: #925b48;
+    border-radius: 12px;
+    border-bottom: 8px solid #704333;
+}
+
+.layer-top {
+    background: #d49b83;
+    border-top: 12px solid #fff1d6;
+}
+
+.layer-bottom {
+    background: #a96d55;
+}
+
+.candle {
+    position: absolute;
+    width: 12px;
+    height: 65px;
+    background: repeating-linear-gradient(
+        45deg,
+        white 0 8px,
+        #ffb5c5 8px 16px
+    );
+    left: 104px;
+    bottom: 130px;
+    border-radius: 4px;
+}
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    background: orange;
+    border-radius: 50% 50% 40% 40%;
+    top: -25px;
+    left: -2px;
+    animation: flicker 0.5s infinite alternate;
+    box-shadow: 0 0 20px orange;
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(0.9) rotate(-5deg);
+    }
+    to {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+p {
+    font-size: 23px;
+    margin-top: 35px;
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 15px 25px;
+    background: white;
+    color: #e84f78;
+    font-size: 17px;
+    cursor: pointer;
+}
+#confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.card {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.cake-area {
+    width: 100%;
+    transition: all 1.5s ease;
+    flex: 1;
+    text-align: center;
+}
+
+.card.show-greeting .cake-area {
+    flex: 0 0 42%;
+    transform: translateX(-10px);
+}
+
+.greeting {
+    flex: 0 0 0;
+    opacity: 0;
+    overflow: hidden;
+    max-height: 0;
+    transition: all 1.5s ease;
+}
+
+.card.show-greeting .greeting {
+    flex: 1;
+    opacity: 1;
+    max-height: 500px;
+}
+
+.greeting-content {
+    animation: credits 15s linear 1s both;
+    text-align: center;
+    color: white;
+}
+
+.greeting h1 {
+    font-size: 30px;
+}
+
+.greeting p {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+@keyframes credits {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .card {
+        flex-direction: column;
+    }
+
+    .card.show-greeting {
+        flex-direction: column;
+    }
+
+    .card.show-greeting .cake-area {
+        flex: none;
+        transform: scale(0.8);
+    }
+
+    .card.show-greeting .greeting {
+        flex: none;
+        width: 100%;
+    }
+}
